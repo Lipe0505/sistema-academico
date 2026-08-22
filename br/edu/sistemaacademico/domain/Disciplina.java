@@ -1,5 +1,7 @@
 package br.edu.sistemaacademico.domain;
 
+import java.util.Objects;
+
 public class Disciplina {
 
     private final String codigo;
@@ -32,6 +34,19 @@ public class Disciplina {
 
     public int getCargaHoraria() {
         return cargaHoraria;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Disciplina)) return false;
+        Disciplina that = (Disciplina) o;
+        return codigo.equals(that.codigo);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(codigo);
     }
 
     @Override
