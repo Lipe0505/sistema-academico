@@ -4,31 +4,22 @@ public class Matricula {
 
     private final String codigo;
     private final Aluno aluno;
-    private final OfertaDisciplina ofertaDisciplina;
-    private ResultadoMatricula resultado;
+    private final Turma turma;
 
-    Matricula(String codigo, Aluno aluno, OfertaDisciplina ofertaDisciplina) {
+    public Matricula(String codigo, Aluno aluno, Turma turma) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("Código da matrícula é obrigatório.");
         }
+        if (aluno == null) {
+            throw new IllegalArgumentException("Aluno da matrícula é obrigatório.");
+        }
+        if (turma == null) {
+            throw new IllegalArgumentException("Turma da matrícula é obrigatória.");
+        }
+
         this.codigo = codigo;
         this.aluno = aluno;
-        this.ofertaDisciplina = ofertaDisciplina;
-    }
-
-    public void registrarResultado(ResultadoMatricula resultado) {
-        if (resultado == null) {
-            throw new IllegalArgumentException("Resultado da matrícula é obrigatório.");
-        }
-        if (this.resultado != null) {
-            throw new IllegalStateException(
-                    "Matrícula " + codigo + " já possui resultado registrado: " + this.resultado + ".");
-        }
-        this.resultado = resultado;
-    }
-
-    public boolean estaEmAndamento() {
-        return resultado == null;
+        this.turma = turma;
     }
 
     public String getCodigo() {
@@ -39,17 +30,12 @@ public class Matricula {
         return aluno;
     }
 
-    public OfertaDisciplina getOfertaDisciplina() {
-        return ofertaDisciplina;
-    }
-
-    public ResultadoMatricula getResultado() {
-        return resultado;
+    public Turma getTurma() {
+        return turma;
     }
 
     @Override
     public String toString() {
-        return "Matrícula " + codigo + ": " + aluno.getNome() + " em " + ofertaDisciplina
-                + " -> " + (resultado == null ? "EM ANDAMENTO" : resultado);
+        return "Matrícula " + codigo + ": " + aluno.getNome() + " em " + turma.getCodigo();
     }
 }
