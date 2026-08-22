@@ -4,22 +4,31 @@ public class Matricula {
 
     private final String codigo;
     private final Aluno aluno;
-    private final Turma turma;
+    private final OfertaDisciplina ofertaDisciplina;
+    private ResultadoMatricula resultado;
 
-    public Matricula(String codigo, Aluno aluno, Turma turma) {
+    Matricula(String codigo, Aluno aluno, OfertaDisciplina ofertaDisciplina) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("Código da matrícula é obrigatório.");
         }
-        if (aluno == null) {
-            throw new IllegalArgumentException("Aluno da matrícula é obrigatório.");
-        }
-        if (turma == null) {
-            throw new IllegalArgumentException("Turma da matrícula é obrigatória.");
-        }
-
         this.codigo = codigo;
         this.aluno = aluno;
-        this.turma = turma;
+        this.ofertaDisciplina = ofertaDisciplina;
+    }
+
+    public void registrarResultado(ResultadoMatricula resultado) {
+        if (resultado == null) {
+            throw new IllegalArgumentException("Resultado da matrícula é obrigatório.");
+        }
+        if (this.resultado != null) {
+            throw new IllegalStateException(
+                    "Matrícula " + codigo + " já possui resultado registrado: " + this.resultado + ".");
+        }
+        this.resultado = resultado;
+    }
+
+    public boolean estaEmAndamento() {
+        return resultado == null;
     }
 
     public String getCodigo() {
@@ -30,12 +39,17 @@ public class Matricula {
         return aluno;
     }
 
-    public Turma getTurma() {
-        return turma;
+    public OfertaDisciplina getOfertaDisciplina() {
+        return ofertaDisciplina;
+    }
+
+    public ResultadoMatricula getResultado() {
+        return resultado;
     }
 
     @Override
     public String toString() {
-        return "Matrícula " + codigo + ": " + aluno.getNome() + " em " + turma.getCodigo();
+        return "Matrícula " + codigo + ": " + aluno.getNome() + " em " + ofertaDisciplina
+                + " -> " + (resultado == null ? "EM ANDAMENTO" : resultado);
     }
 }
