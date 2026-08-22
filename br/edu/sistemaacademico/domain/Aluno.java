@@ -1,19 +1,15 @@
 package br.edu.sistemaacademico.domain;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.regex.Pattern;
 
 public class Aluno {
 
     private static final Pattern EMAIL_VALIDO =
-            Pattern.compile("^[\\w.+-]+@[\\w-]+\\.[a-zA-Z]{2,}$");
+            Pattern.compile("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)*\\.[a-zA-Z]{2,}$");
 
     private final String identificadorAcademico;
     private final String nome;
     private String email;
-    private final List<Matricula> historico = new ArrayList<>();
 
     public Aluno(String identificadorAcademico, String nome, String email) {
         if (identificadorAcademico == null || identificadorAcademico.isBlank()) {
@@ -43,21 +39,6 @@ public class Aluno {
         }
     }
 
-    void registrarMatricula(Matricula matricula) {
-        historico.add(matricula);
-    }
-
-    public boolean foiAprovadoEm(Disciplina disciplina) {
-        return historico.stream()
-                .anyMatch(matricula ->
-                        matricula.getResultado() == ResultadoMatricula.APROVADO
-                                && matricula.getOfertaDisciplina().getDisciplina().equals(disciplina));
-    }
-
-    public List<Matricula> getHistorico() {
-        return Collections.unmodifiableList(historico);
-    }
-
     public String getIdentificadorAcademico() {
         return identificadorAcademico;
     }
@@ -68,19 +49,6 @@ public class Aluno {
 
     public String getEmail() {
         return email;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Aluno)) return false;
-        Aluno aluno = (Aluno) o;
-        return identificadorAcademico.equals(aluno.identificadorAcademico);
-    }
-
-    @Override
-    public int hashCode() {
-        return identificadorAcademico.hashCode();
     }
 
     @Override
